@@ -13,7 +13,14 @@ import type {
   UseQueryResult,
 } from "@tanstack/react-query";
 
-import type { HealthStatus } from "./api.schemas";
+import type {
+  HealthStatus,
+  Lead,
+  LeadStats,
+  LeadsByDate,
+  LeadsByStatus,
+  LeadsByTemperature,
+} from "./api.schemas";
 
 import { customFetch } from "../custom-fetch";
 import type { ErrorType } from "../custom-fetch";
@@ -92,6 +99,376 @@ export function useHealthCheck<
   request?: SecondParameter<typeof customFetch>;
 }): UseQueryResult<TData, TError> & { queryKey: QueryKey } {
   const queryOptions = getHealthCheckQueryOptions(options);
+
+  const query = useQuery(queryOptions) as UseQueryResult<TData, TError> & {
+    queryKey: QueryKey;
+  };
+
+  return { ...query, queryKey: queryOptions.queryKey };
+}
+
+/**
+ * Returns all leads data
+ * @summary Get all leads
+ */
+export const getGetLeadsUrl = () => {
+  return `/api/leads`;
+};
+
+export const getLeads = async (options?: RequestInit): Promise<Lead[]> => {
+  return customFetch<Lead[]>(getGetLeadsUrl(), {
+    ...options,
+    method: "GET",
+  });
+};
+
+export const getGetLeadsQueryKey = () => {
+  return [`/api/leads`] as const;
+};
+
+export const getGetLeadsQueryOptions = <
+  TData = Awaited<ReturnType<typeof getLeads>>,
+  TError = ErrorType<unknown>,
+>(options?: {
+  query?: UseQueryOptions<Awaited<ReturnType<typeof getLeads>>, TError, TData>;
+  request?: SecondParameter<typeof customFetch>;
+}) => {
+  const { query: queryOptions, request: requestOptions } = options ?? {};
+
+  const queryKey = queryOptions?.queryKey ?? getGetLeadsQueryKey();
+
+  const queryFn: QueryFunction<Awaited<ReturnType<typeof getLeads>>> = ({
+    signal,
+  }) => getLeads({ signal, ...requestOptions });
+
+  return { queryKey, queryFn, ...queryOptions } as UseQueryOptions<
+    Awaited<ReturnType<typeof getLeads>>,
+    TError,
+    TData
+  > & { queryKey: QueryKey };
+};
+
+export type GetLeadsQueryResult = NonNullable<
+  Awaited<ReturnType<typeof getLeads>>
+>;
+export type GetLeadsQueryError = ErrorType<unknown>;
+
+/**
+ * @summary Get all leads
+ */
+
+export function useGetLeads<
+  TData = Awaited<ReturnType<typeof getLeads>>,
+  TError = ErrorType<unknown>,
+>(options?: {
+  query?: UseQueryOptions<Awaited<ReturnType<typeof getLeads>>, TError, TData>;
+  request?: SecondParameter<typeof customFetch>;
+}): UseQueryResult<TData, TError> & { queryKey: QueryKey } {
+  const queryOptions = getGetLeadsQueryOptions(options);
+
+  const query = useQuery(queryOptions) as UseQueryResult<TData, TError> & {
+    queryKey: QueryKey;
+  };
+
+  return { ...query, queryKey: queryOptions.queryKey };
+}
+
+/**
+ * Returns KPI summary stats
+ * @summary Get lead statistics
+ */
+export const getGetLeadStatsUrl = () => {
+  return `/api/leads/stats`;
+};
+
+export const getLeadStats = async (
+  options?: RequestInit,
+): Promise<LeadStats> => {
+  return customFetch<LeadStats>(getGetLeadStatsUrl(), {
+    ...options,
+    method: "GET",
+  });
+};
+
+export const getGetLeadStatsQueryKey = () => {
+  return [`/api/leads/stats`] as const;
+};
+
+export const getGetLeadStatsQueryOptions = <
+  TData = Awaited<ReturnType<typeof getLeadStats>>,
+  TError = ErrorType<unknown>,
+>(options?: {
+  query?: UseQueryOptions<
+    Awaited<ReturnType<typeof getLeadStats>>,
+    TError,
+    TData
+  >;
+  request?: SecondParameter<typeof customFetch>;
+}) => {
+  const { query: queryOptions, request: requestOptions } = options ?? {};
+
+  const queryKey = queryOptions?.queryKey ?? getGetLeadStatsQueryKey();
+
+  const queryFn: QueryFunction<Awaited<ReturnType<typeof getLeadStats>>> = ({
+    signal,
+  }) => getLeadStats({ signal, ...requestOptions });
+
+  return { queryKey, queryFn, ...queryOptions } as UseQueryOptions<
+    Awaited<ReturnType<typeof getLeadStats>>,
+    TError,
+    TData
+  > & { queryKey: QueryKey };
+};
+
+export type GetLeadStatsQueryResult = NonNullable<
+  Awaited<ReturnType<typeof getLeadStats>>
+>;
+export type GetLeadStatsQueryError = ErrorType<unknown>;
+
+/**
+ * @summary Get lead statistics
+ */
+
+export function useGetLeadStats<
+  TData = Awaited<ReturnType<typeof getLeadStats>>,
+  TError = ErrorType<unknown>,
+>(options?: {
+  query?: UseQueryOptions<
+    Awaited<ReturnType<typeof getLeadStats>>,
+    TError,
+    TData
+  >;
+  request?: SecondParameter<typeof customFetch>;
+}): UseQueryResult<TData, TError> & { queryKey: QueryKey } {
+  const queryOptions = getGetLeadStatsQueryOptions(options);
+
+  const query = useQuery(queryOptions) as UseQueryResult<TData, TError> & {
+    queryKey: QueryKey;
+  };
+
+  return { ...query, queryKey: queryOptions.queryKey };
+}
+
+/**
+ * Returns leads count per date for time series chart
+ * @summary Get leads grouped by date
+ */
+export const getGetLeadsByDateUrl = () => {
+  return `/api/leads/by-date`;
+};
+
+export const getLeadsByDate = async (
+  options?: RequestInit,
+): Promise<LeadsByDate[]> => {
+  return customFetch<LeadsByDate[]>(getGetLeadsByDateUrl(), {
+    ...options,
+    method: "GET",
+  });
+};
+
+export const getGetLeadsByDateQueryKey = () => {
+  return [`/api/leads/by-date`] as const;
+};
+
+export const getGetLeadsByDateQueryOptions = <
+  TData = Awaited<ReturnType<typeof getLeadsByDate>>,
+  TError = ErrorType<unknown>,
+>(options?: {
+  query?: UseQueryOptions<
+    Awaited<ReturnType<typeof getLeadsByDate>>,
+    TError,
+    TData
+  >;
+  request?: SecondParameter<typeof customFetch>;
+}) => {
+  const { query: queryOptions, request: requestOptions } = options ?? {};
+
+  const queryKey = queryOptions?.queryKey ?? getGetLeadsByDateQueryKey();
+
+  const queryFn: QueryFunction<Awaited<ReturnType<typeof getLeadsByDate>>> = ({
+    signal,
+  }) => getLeadsByDate({ signal, ...requestOptions });
+
+  return { queryKey, queryFn, ...queryOptions } as UseQueryOptions<
+    Awaited<ReturnType<typeof getLeadsByDate>>,
+    TError,
+    TData
+  > & { queryKey: QueryKey };
+};
+
+export type GetLeadsByDateQueryResult = NonNullable<
+  Awaited<ReturnType<typeof getLeadsByDate>>
+>;
+export type GetLeadsByDateQueryError = ErrorType<unknown>;
+
+/**
+ * @summary Get leads grouped by date
+ */
+
+export function useGetLeadsByDate<
+  TData = Awaited<ReturnType<typeof getLeadsByDate>>,
+  TError = ErrorType<unknown>,
+>(options?: {
+  query?: UseQueryOptions<
+    Awaited<ReturnType<typeof getLeadsByDate>>,
+    TError,
+    TData
+  >;
+  request?: SecondParameter<typeof customFetch>;
+}): UseQueryResult<TData, TError> & { queryKey: QueryKey } {
+  const queryOptions = getGetLeadsByDateQueryOptions(options);
+
+  const query = useQuery(queryOptions) as UseQueryResult<TData, TError> & {
+    queryKey: QueryKey;
+  };
+
+  return { ...query, queryKey: queryOptions.queryKey };
+}
+
+/**
+ * Returns leads count by temperature for funnel chart
+ * @summary Get leads grouped by temperature
+ */
+export const getGetLeadsByTemperatureUrl = () => {
+  return `/api/leads/by-temperature`;
+};
+
+export const getLeadsByTemperature = async (
+  options?: RequestInit,
+): Promise<LeadsByTemperature[]> => {
+  return customFetch<LeadsByTemperature[]>(getGetLeadsByTemperatureUrl(), {
+    ...options,
+    method: "GET",
+  });
+};
+
+export const getGetLeadsByTemperatureQueryKey = () => {
+  return [`/api/leads/by-temperature`] as const;
+};
+
+export const getGetLeadsByTemperatureQueryOptions = <
+  TData = Awaited<ReturnType<typeof getLeadsByTemperature>>,
+  TError = ErrorType<unknown>,
+>(options?: {
+  query?: UseQueryOptions<
+    Awaited<ReturnType<typeof getLeadsByTemperature>>,
+    TError,
+    TData
+  >;
+  request?: SecondParameter<typeof customFetch>;
+}) => {
+  const { query: queryOptions, request: requestOptions } = options ?? {};
+
+  const queryKey = queryOptions?.queryKey ?? getGetLeadsByTemperatureQueryKey();
+
+  const queryFn: QueryFunction<
+    Awaited<ReturnType<typeof getLeadsByTemperature>>
+  > = ({ signal }) => getLeadsByTemperature({ signal, ...requestOptions });
+
+  return { queryKey, queryFn, ...queryOptions } as UseQueryOptions<
+    Awaited<ReturnType<typeof getLeadsByTemperature>>,
+    TError,
+    TData
+  > & { queryKey: QueryKey };
+};
+
+export type GetLeadsByTemperatureQueryResult = NonNullable<
+  Awaited<ReturnType<typeof getLeadsByTemperature>>
+>;
+export type GetLeadsByTemperatureQueryError = ErrorType<unknown>;
+
+/**
+ * @summary Get leads grouped by temperature
+ */
+
+export function useGetLeadsByTemperature<
+  TData = Awaited<ReturnType<typeof getLeadsByTemperature>>,
+  TError = ErrorType<unknown>,
+>(options?: {
+  query?: UseQueryOptions<
+    Awaited<ReturnType<typeof getLeadsByTemperature>>,
+    TError,
+    TData
+  >;
+  request?: SecondParameter<typeof customFetch>;
+}): UseQueryResult<TData, TError> & { queryKey: QueryKey } {
+  const queryOptions = getGetLeadsByTemperatureQueryOptions(options);
+
+  const query = useQuery(queryOptions) as UseQueryResult<TData, TError> & {
+    queryKey: QueryKey;
+  };
+
+  return { ...query, queryKey: queryOptions.queryKey };
+}
+
+/**
+ * Returns leads grouped by return status
+ * @summary Get leads grouped by status
+ */
+export const getGetLeadsByStatusUrl = () => {
+  return `/api/leads/by-status`;
+};
+
+export const getLeadsByStatus = async (
+  options?: RequestInit,
+): Promise<LeadsByStatus[]> => {
+  return customFetch<LeadsByStatus[]>(getGetLeadsByStatusUrl(), {
+    ...options,
+    method: "GET",
+  });
+};
+
+export const getGetLeadsByStatusQueryKey = () => {
+  return [`/api/leads/by-status`] as const;
+};
+
+export const getGetLeadsByStatusQueryOptions = <
+  TData = Awaited<ReturnType<typeof getLeadsByStatus>>,
+  TError = ErrorType<unknown>,
+>(options?: {
+  query?: UseQueryOptions<
+    Awaited<ReturnType<typeof getLeadsByStatus>>,
+    TError,
+    TData
+  >;
+  request?: SecondParameter<typeof customFetch>;
+}) => {
+  const { query: queryOptions, request: requestOptions } = options ?? {};
+
+  const queryKey = queryOptions?.queryKey ?? getGetLeadsByStatusQueryKey();
+
+  const queryFn: QueryFunction<
+    Awaited<ReturnType<typeof getLeadsByStatus>>
+  > = ({ signal }) => getLeadsByStatus({ signal, ...requestOptions });
+
+  return { queryKey, queryFn, ...queryOptions } as UseQueryOptions<
+    Awaited<ReturnType<typeof getLeadsByStatus>>,
+    TError,
+    TData
+  > & { queryKey: QueryKey };
+};
+
+export type GetLeadsByStatusQueryResult = NonNullable<
+  Awaited<ReturnType<typeof getLeadsByStatus>>
+>;
+export type GetLeadsByStatusQueryError = ErrorType<unknown>;
+
+/**
+ * @summary Get leads grouped by status
+ */
+
+export function useGetLeadsByStatus<
+  TData = Awaited<ReturnType<typeof getLeadsByStatus>>,
+  TError = ErrorType<unknown>,
+>(options?: {
+  query?: UseQueryOptions<
+    Awaited<ReturnType<typeof getLeadsByStatus>>,
+    TError,
+    TData
+  >;
+  request?: SecondParameter<typeof customFetch>;
+}): UseQueryResult<TData, TError> & { queryKey: QueryKey } {
+  const queryOptions = getGetLeadsByStatusQueryOptions(options);
 
   const query = useQuery(queryOptions) as UseQueryResult<TData, TError> & {
     queryKey: QueryKey;

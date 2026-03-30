@@ -8,3 +8,61 @@
 export interface HealthStatus {
   status: string;
 }
+
+export interface Lead {
+  id: number;
+  empresa: string;
+  /** @nullable */
+  cnpj?: string | null;
+  /** @nullable */
+  contato?: string | null;
+  /** @nullable */
+  email?: string | null;
+  /** @nullable */
+  telefone?: string | null;
+  /** @nullable */
+  unidades?: number | null;
+  /** @nullable */
+  quantVidas?: number | null;
+  /** @nullable */
+  contatoInicial?: string | null;
+  /** @nullable */
+  emailEnviado?: string | null;
+  /** @nullable */
+  retornou?: string | null;
+  /** @nullable */
+  proposta?: string | null;
+  /** @nullable */
+  dataProposta?: string | null;
+  /** @nullable */
+  apresentacao?: string | null;
+  /** @nullable */
+  temperatura?: string | null;
+  /** @nullable */
+  origem?: string | null;
+}
+
+export interface LeadStats {
+  totalLeads: number;
+  totalRetornaram: number;
+  totalNaoRetornaram: number;
+  propostasEnviadas: number;
+  taxaRetorno: number;
+  taxaConversao: number;
+}
+
+export interface LeadsByDate {
+  date: string;
+  count: number;
+}
+
+export interface LeadsByTemperature {
+  temperatura: string;
+  count: number;
+  percentage: number;
+}
+
+export interface LeadsByStatus {
+  status: string;
+  count: number;
+}

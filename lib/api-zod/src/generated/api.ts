@@ -14,3 +14,73 @@ import * as zod from "zod";
 export const HealthCheckResponse = zod.object({
   status: zod.string(),
 });
+
+/**
+ * Returns all leads data
+ * @summary Get all leads
+ */
+export const GetLeadsResponseItem = zod.object({
+  id: zod.number(),
+  empresa: zod.string(),
+  cnpj: zod.string().nullish(),
+  contato: zod.string().nullish(),
+  email: zod.string().nullish(),
+  telefone: zod.string().nullish(),
+  unidades: zod.number().nullish(),
+  quantVidas: zod.number().nullish(),
+  contatoInicial: zod.string().nullish(),
+  emailEnviado: zod.string().nullish(),
+  retornou: zod.string().nullish(),
+  proposta: zod.string().nullish(),
+  dataProposta: zod.string().nullish(),
+  apresentacao: zod.string().nullish(),
+  temperatura: zod.string().nullish(),
+  origem: zod.string().nullish(),
+});
+export const GetLeadsResponse = zod.array(GetLeadsResponseItem);
+
+/**
+ * Returns KPI summary stats
+ * @summary Get lead statistics
+ */
+export const GetLeadStatsResponse = zod.object({
+  totalLeads: zod.number(),
+  totalRetornaram: zod.number(),
+  totalNaoRetornaram: zod.number(),
+  propostasEnviadas: zod.number(),
+  taxaRetorno: zod.number(),
+  taxaConversao: zod.number(),
+});
+
+/**
+ * Returns leads count per date for time series chart
+ * @summary Get leads grouped by date
+ */
+export const GetLeadsByDateResponseItem = zod.object({
+  date: zod.string(),
+  count: zod.number(),
+});
+export const GetLeadsByDateResponse = zod.array(GetLeadsByDateResponseItem);
+
+/**
+ * Returns leads count by temperature for funnel chart
+ * @summary Get leads grouped by temperature
+ */
+export const GetLeadsByTemperatureResponseItem = zod.object({
+  temperatura: zod.string(),
+  count: zod.number(),
+  percentage: zod.number(),
+});
+export const GetLeadsByTemperatureResponse = zod.array(
+  GetLeadsByTemperatureResponseItem,
+);
+
+/**
+ * Returns leads grouped by return status
+ * @summary Get leads grouped by status
+ */
+export const GetLeadsByStatusResponseItem = zod.object({
+  status: zod.string(),
+  count: zod.number(),
+});
+export const GetLeadsByStatusResponse = zod.array(GetLeadsByStatusResponseItem);
