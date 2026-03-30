@@ -4,26 +4,14 @@ import tailwindcss from "@tailwindcss/vite";
 import path from "path";
 import runtimeErrorOverlay from "@replit/vite-plugin-runtime-error-modal";
 
-const rawPort = process.env.PORT;
+// 1. Definimos valores padrão ou permitimos que sejam vazios durante o build
+const rawPort = process.env.PORT || "5173"; // Default do Vite caso não exista
+const basePath = process.env.BASE_PATH || "/"; // Default para a raiz caso não exista
 
-if (!rawPort) {
-  throw new Error(
-    "PORT environment variable is required but was not provided.",
-  );
-}
-
+// 2. Validação da Porta (apenas se você realmente quiser validar no dev local)
 const port = Number(rawPort);
-
-if (Number.isNaN(port) || port <= 0) {
-  throw new Error(`Invalid PORT value: "${rawPort}"`);
-}
-
-const basePath = process.env.BASE_PATH;
-
-if (!basePath) {
-  throw new Error(
-    "BASE_PATH environment variable is required but was not provided.",
-  );
+if (isNaN(port) || port <= 0) {
+  console.warn(`Aviso: Porta inválida "${rawPort}". Usando padrão 5173.`);
 }
 
 export default defineConfig({
@@ -32,8 +20,8 @@ export default defineConfig({
     react(),
     tailwindcss(),
     runtimeErrorOverlay(),
-    ...(process.env.NODE_ENV !== "production" &&
-    process.env.REPL_ID !== undefined
+    // Lógica para plugins específicos do Replit/Dev
+    ...(process.env.NODE_ENV !== "production" && process.env.REPL_ID !== undefined
       ? [
           await import("@replit/vite-plugin-cartographer").then((m) =>
             m.cartographer({
@@ -55,11 +43,12 @@ export default defineConfig({
   },
   root: path.resolve(import.meta.dirname),
   build: {
+    // Importante: no Netlify, verifique se o "Publish directory" está configurado como 'dist/public'
     outDir: path.resolve(import.meta.dirname, "dist/public"),
     emptyOutDir: true,
   },
   server: {
-    port,
+    port: port || 5173,
     host: "0.0.0.0",
     allowedHosts: true,
     fs: {
@@ -68,7 +57,7 @@ export default defineConfig({
     },
   },
   preview: {
-    port,
+    port: port || 5173,
     host: "0.0.0.0",
     allowedHosts: true,
   },
